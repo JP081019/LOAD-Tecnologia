@@ -1,0 +1,318 @@
+@property --load-contact-light {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --load-contact-sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -35%;
+}
+@property --load-contact-fill {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.load-contact {
+  --contact-ink: #101c25;
+  --contact-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --contact-muted: #c5d5df;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  min-block-size: calc(100svh - var(--fixed-header-height, 0px));
+  padding-block: clamp(4.3rem, 11svh, 8.25rem) clamp(5rem, 15svh, 11rem);
+  padding-inline: clamp(1.125rem, 7vw, 7.25rem);
+  scroll-margin-block-start: var(--fixed-header-height, 0px);
+  color: var(--ice);
+  background:
+    radial-gradient(ellipse at 95% 87%, rgb(42 86 114 / 22%), transparent 60%),
+    var(--contact-ink);
+}
+
+.load-contact__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  user-select: none;
+  color: #1b303f;
+  font: 400 clamp(6rem, 27vw, 34rem)/0.93 var(--font-display);
+  letter-spacing: -0.084em;
+  text-indent: 0.084em;
+  white-space: nowrap;
+  transition: --load-contact-light 350ms ease-out;
+}
+
+@supports (background-clip: text) {
+  .load-contact__word {
+    color: transparent;
+    background:
+      radial-gradient(
+        circle clamp(9rem, 21vw, 18rem) at var(--contact-x, 82%)
+          var(--contact-y, 76%),
+        rgb(120 193 233 / calc(var(--load-contact-light) * 0.19)),
+        transparent 100%
+      ),
+      linear-gradient(
+        108deg,
+        transparent calc(var(--load-contact-sweep) - 11%),
+        rgb(147 210 242 / 15%) var(--load-contact-sweep),
+        transparent calc(var(--load-contact-sweep) + 11%)
+      ),
+      linear-gradient(170deg, #14232e 3%, #1b303f 85%, #192a37);
+    background-clip: text;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .load-contact[data-pointer] .load-contact__word {
+    --load-contact-light: 1;
+  }
+}
+
+.load-contact__inner {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  max-inline-size: 83rem;
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+
+.load-contact__index {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--load);
+  margin-block-end: clamp(1.3rem, 3vw, 2.2rem);
+  font-size: 0.77rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+}
+
+.load-contact__index::before {
+  content: '';
+  inline-size: clamp(1.1rem, 3vw, 2.5rem);
+  block-size: 1px;
+  background: currentColor;
+}
+
+.load-contact h2 {
+  margin: 0;
+  max-inline-size: 69rem;
+  font: 400 clamp(1.65rem, 5.4vw, 5rem)/1.1 var(--font-display);
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+
+.load-contact h2 :is(span, em) {
+  display: block;
+}
+
+.load-contact h2 em {
+  font-style: normal;
+  color: var(--load);
+}
+
+.load-contact__lead {
+  margin-block-start: clamp(1.1rem, 2.6vw, 1.8rem);
+  max-inline-size: 52ch;
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--contact-muted);
+  text-wrap: pretty;
+}
+
+.load-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(0.85rem, 3vw, 1.8rem);
+  align-items: center;
+  margin-block-start: clamp(1.55rem, 4vw, 2.65rem);
+}
+
+.load-contact__cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  min-inline-size: min(100%, 13rem);
+  min-block-size: 3.35rem;
+  border: 1px solid var(--load);
+  border-radius: 0.8rem;
+  background: var(--contact-ink);
+  color: var(--ice);
+  transition: --load-contact-fill 385ms var(--contact-ease);
+}
+
+.load-contact__cta-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-inline: clamp(1rem, 3vw, 1.35rem);
+  padding-block: 0.85rem;
+  border-radius: inherit;
+}
+
+.load-contact__cta-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--load-contact-fill)) 0 0);
+  color: var(--contact-ink);
+  background: var(--load);
+  pointer-events: none;
+}
+
+.load-contact__arrow {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+  background: currentColor;
+  mask: url('bootstrap-icons/icons/arrow-up-right.svg') center / contain
+    no-repeat;
+  transition: transform 385ms var(--contact-ease);
+}
+
+.load-contact__cta:focus-visible {
+  --load-contact-fill: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .load-contact__cta:hover {
+    --load-contact-fill: 100%;
+  }
+  .load-contact__cta:hover .load-contact__arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+.load-contact__email {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--contact-muted);
+}
+
+.load-contact__email a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: rgb(156 213 241 / 50%);
+  text-underline-offset: 0.27em;
+  transition:
+    color 220ms ease,
+    text-decoration-color 220ms ease;
+}
+
+.load-contact__email a:is(:hover, :focus-visible) {
+  color: var(--load);
+  text-decoration-color: currentColor;
+}
+
+.load-contact :is(a):focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 5px;
+}
+
+@media (max-width: 42rem) {
+  .load-contact {
+    min-block-size: min(100svh, 48rem);
+    padding-block: clamp(4rem, 10svh, 6.5rem) clamp(5rem, 13svh, 8rem);
+    padding-inline: clamp(1.05rem, 6vw, 2rem);
+  }
+  .load-contact__word {
+    font-size: clamp(5.75rem, 31vw, 12.5rem);
+    padding-block-end: clamp(1.2rem, 6svh, 3rem);
+  }
+  .load-contact__actions {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .load-contact[data-entered] .load-contact__word {
+    animation: load-contact-light 680ms ease-out both;
+  }
+
+  .load-contact[data-entered]
+    :is(
+      .load-contact__index,
+      h2,
+      .load-contact__lead,
+      .load-contact__cta,
+      .load-contact__email
+    ) {
+    animation: load-contact-rise 560ms var(--contact-ease) both;
+  }
+
+  .load-contact[data-entered] .load-contact__index {
+    animation-delay: 190ms;
+  }
+  .load-contact[data-entered] h2 {
+    animation-delay: 245ms;
+  }
+  .load-contact[data-entered] .load-contact__lead {
+    animation-delay: 320ms;
+  }
+  .load-contact[data-entered] .load-contact__cta {
+    animation-delay: 385ms;
+  }
+  .load-contact[data-entered] .load-contact__email {
+    animation-delay: 430ms;
+  }
+  .load-contact[data-entered] .load-contact__actions:focus-within :is(a, p) {
+    animation: none;
+  }
+}
+
+@keyframes load-contact-light {
+  from {
+    --load-contact-sweep: -35%;
+  }
+  to {
+    --load-contact-sweep: 145%;
+  }
+}
+
+@keyframes load-contact-rise {
+  from {
+    opacity: 0.58;
+    translate: 0 0.7rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-contact__cta,
+  .load-contact__arrow,
+  .load-contact__email a {
+    transition: none;
+  }
+  .load-contact .load-contact__arrow {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .load-contact__word,
+  .load-contact__cta-fill {
+    display: none;
+  }
+  .load-contact__cta {
+    border-color: LinkText;
+  }
+  .load-contact__arrow {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+  .load-contact :is(a):focus-visible {
+    outline-color: Highlight;
+  }
+}

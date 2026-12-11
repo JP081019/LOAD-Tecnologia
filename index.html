@@ -1,30 +1,18 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Conheça a LOAD Tecnologia, de Rio do Sul, SC. Veja como uma ideia ganha forma em aplicativos e sistemas sob medida para web, mobile e desktop." />
+    <meta name="theme-color" content="#16232D" />
+    <meta
+      name="description"
+      content="A LOAD Tecnologia cria aplicativos e sistemas sob medida."
+    />
     <link rel="icon" href="data:," />
-    <title>LOAD Tecnologia — Da ideia ao produto</title>
-    <script>
-      // Define o tema antes da pintura, inclusive quando o armazenamento estiver bloqueado.
-      let theme = 'dark';
-      try {
-        const saved = localStorage.getItem('load-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch { /* A preferência do sistema continua disponível. */ }
-      document.documentElement.dataset.theme = theme;
-    </script>
+    <title>LOAD Tecnologia — Tecnologia sob medida</title>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <main><h1>Toda grande solução começa com uma ideia.</h1>
-        <p>A LOAD Tecnologia desenvolve aplicativos e sistemas sob medida. Acompanhe as etapas de ideia, planejamento, desenvolvimento e resultado com JavaScript ativado.</p>
-        <a href="https://wa.me/5548991491615?text=Ol%C3%A1%21%20Conheci%20a%20LOAD%20pelo%20site%20e%20tenho%20uma%20ideia%20de%20aplicativo%20ou%20sistema%20que%20gostaria%20de%20conversar%20com%20voc%C3%AAs.">Vamos conversar sobre sua ideia</a>
-      </main>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
