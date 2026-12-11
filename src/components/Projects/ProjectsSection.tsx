@@ -44,16 +44,6 @@ const publishedProjects: Project[] = [
     height: 941,
   },
   {
-    id: 'tuna-pagamentos',
-    title: 'Plugin Android para Gateway de Pagamento',
-    client: 'Tuna Pagamentos',
-    participation: 'Desenvolvimento terceirizado e colaboração',
-    image: '/projetos/tuna/tuna.png',
-    alt: 'Arte ilustrativa com três smartphones. Colaboração terceirizada em telas, fluxos e design de interface de um plugin Android de pagamentos.',
-    width: 1672,
-    height: 941,
-  },
-  {
     id: 'papelaria-juliana',
     title: 'Vendas e fichas para eventos',
     client: 'Papelaria Juliana',
