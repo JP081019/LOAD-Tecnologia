@@ -28,9 +28,9 @@ const publishedProjects: Project[] = [
     id: 'bebidas-netto',
     title: 'Sistema de Pedidos e Orçamentos',
     client: 'Bebidas Netto',
-    image: '/projetos/bebidas-netto/bebidas-netto.png',
-    alt: 'Apresentação do sistema da Bebidas Netto, com telas de pesquisa de produtos, comparação de orçamentos e acompanhamento de notificações em notebooks e smartphone.',
-    width: 1671,
+    image: '/projetos/bebidas-netto/bebidas-netto-v2.png',
+    alt: 'Apresentação do aplicativo Bebidas Netto, com quatro smartphones exibindo pedidos, carrinho de produtos, cadastro de clientes e menu de gerenciamento.',
+    width: 1672,
     height: 941,
   },
   {
@@ -40,7 +40,7 @@ const publishedProjects: Project[] = [
     participation: 'Colaboração no desenvolvimento',
     image:
       '/projetos/participa%C3%A7%C3%A3o-app/Pedidos%20%C3%81geis_%20Solu%C3%A7%C3%A3o%20Mobile%20Integrada.png',
-    alt: 'Apresentação de Pedidos Ágeis e Entregas Ágeis, com quatro smartphones exibindo telas reais de pedidos, seleção de produtos, carrinho e navegação do aplicativo.',
+    alt: 'Arte conceitual com quatro smartphones ilustrando pedidos, relatórios, rotas e entregas. Colaboração no desenvolvimento; as telas são ilustrativas.',
     width: 1672,
     height: 941,
   },
