@@ -8,6 +8,7 @@ import { TechnologiesSection } from './components/Technologies/TechnologiesSecti
 import { ServicesSection } from './components/Services/ServicesSection'
 // Organiza as seções da página inicial.
 import { Hero } from './components/Hero/Hero'
+import { PartnershipSection } from './components/Partnership/PartnershipSection'
 export default function App() {
   return (
     <>
@@ -17,6 +18,7 @@ export default function App() {
         <ServicesSection />
         <TechnologiesSection />
         <ProjectsSection />
+        <PartnershipSection />
         <FaqSection />
         <AboutSection />
         <ContactSection />
