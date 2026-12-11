@@ -49,32 +49,41 @@ function Devices() {
   )
 }
 function Sales() {
+  // Ícones Bootstrap na mesma grade SVG de 16 × 16.
   const modules = [
-    { label: 'Processos', y: 95, icon: 'M82 99h22m-22 6h14m-14 6h18' },
-    { label: 'Gestão', y: 145, icon: 'M83 161v-9m8 9v-14m8 14v-6' },
+    {
+      label: 'Processos',
+      y: 105,
+      icon: 'M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z',
+    },
+    {
+      label: 'Gestão',
+      y: 155,
+      icon: 'M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z',
+    },
     {
       label: 'Integrações',
-      y: 195,
-      icon: 'M84 203h10m3 0h7m-12-5-5 5 5 5m4-10 5 5-5 5',
+      y: 205,
+      icon: 'M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z',
     },
   ]
   return (
     <g>
       <rect
-        x="52"
-        y="53"
-        width="314"
-        height="189"
+        x="26"
+        y="45"
+        width="368"
+        height="193"
         rx="12"
         className="sv-card"
       />
-      <path d="M53 82h312" className="sv-line" />
-      <circle cx="70" cy="68" r="3" fill="#25627f" />
-      <text x="83" y="72" fontSize="12">
+      <path d="M27 77h366" className="sv-line" />
+      <circle cx="46" cy="61" r="3" fill="#25627f" />
+      <text x="58" y="66">
         Visão da operação
       </text>
       <path
-        d="M180 105h30m-30 50h30m-30 50h30m0-100v100m0-50h23"
+        d="M174 105h25m-25 50h25m-25 50h25m0-100v100m0-50h27"
         fill="none"
         stroke="#548ba7"
         strokeWidth="2"
@@ -82,30 +91,35 @@ function Sales() {
       {modules.map(({ label, y, icon }) => (
         <g key={label}>
           <rect
-            x="69"
-            y={y - 6}
-            width="111"
-            height="35"
+            x="44"
+            y={y - 18}
+            width="130"
+            height="36"
             rx="6"
             fill="#deedf4"
           />
-          <path d={icon} fill="none" stroke="#25627f" strokeWidth="1.7" />
-          <text x="110" y={y + 15} fontSize="10">
+          <path
+            d={icon}
+            transform={`translate(56 ${y - 8})`}
+            fill="#25627f"
+            fillRule="evenodd"
+          />
+          <text x="82" y={y} dominantBaseline="central">
             {label}
           </text>
         </g>
       ))}
-      <rect x="233" y="113" width="114" height="87" rx="9" fill="#16232d" />
-      <text x="249" y="138" fill="#f5fafd" fontSize="10">
+      <rect x="226" y="105" width="150" height="100" rx="9" fill="#16232d" />
+      <text x="301" y="134" fill="#f5fafd" textAnchor="middle">
         Visão integrada
       </text>
       <path
-        d="M248 180l19-10 16 5 16-17 18 5 14-10"
+        d="M247 183l24-11 21 5 21-17 22 5 20-10"
         fill="none"
         stroke="#9cd5f1"
         strokeWidth="2"
       />
-      <circle cx="331" cy="153" r="3" fill="#9cd5f1" />
+      <circle cx="355" cy="155" r="3" fill="#9cd5f1" />
     </g>
   )
 }

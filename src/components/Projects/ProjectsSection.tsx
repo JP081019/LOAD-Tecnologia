@@ -37,11 +37,10 @@ const publishedProjects: Project[] = [
     id: 'pedidos-ageis-entregas-ageis',
     title: 'Pedidos, rotas e entregas em um só fluxo',
     client: 'Pedidos Ágeis + Entregas Ágeis',
-    participation: 'Colaboração no desenvolvimento',
-    image:
-      '/projetos/participa%C3%A7%C3%A3o-app/Pedidos%20%C3%81geis_%20Solu%C3%A7%C3%A3o%20Mobile%20Integrada.png',
-    alt: 'Arte conceitual com quatro smartphones ilustrando pedidos, relatórios, rotas e entregas. Colaboração no desenvolvimento; as telas são ilustrativas.',
-    width: 1672,
+    participation: 'Participação no desenvolvimento',
+    image: '/projetos/pedidos-ageis-v2.png',
+    alt: 'Apresentação de Pedidos Ágeis e Entregas Ágeis, com cinco smartphones exibindo o menu, a criação de pedidos, a edição de produtos e valores, o gerenciamento e a confirmação do pedido.',
+    width: 1671,
     height: 941,
   },
   {
