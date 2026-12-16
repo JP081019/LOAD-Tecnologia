@@ -113,9 +113,6 @@
   background: var(--night);
   color: #a0c8da;
 }
-.art-backend {
-  background: #d9edf7;
-}
 .service-art text {
   font: 15px var(--font-body);
 }

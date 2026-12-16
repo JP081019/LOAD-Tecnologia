@@ -27,14 +27,5 @@ export const services = [
     topic: 'uma operação offline com sincronização de dados',
     alt: 'Um registro salvo no dispositivo segue para a nuvem quando a conexão retorna.',
   },
-  {
-    id: 'backend',
-    category: 'Integrações e backend',
-    title: 'TECNOLOGIA PENSADA PARA ESCALAR COM SEGURANÇA',
-    body: 'A LOAD utiliza tecnologias como Flutter, Firebase, SQLite e integrações modernas para construir soluções robustas, rápidas e preparadas para crescer. A estrutura técnica é pensada para sustentar operação, desempenho e evolução contínua do produto.',
-    cta: 'Quero estruturar meu projeto',
-    topic: 'a estrutura técnica e as integrações do meu projeto',
-    alt: 'Diagrama de módulos conecta uma aplicação Flutter ao SQLite local, ao Firebase e a integrações por API.',
-  },
 ] as const
 export type Service = (typeof services)[number]

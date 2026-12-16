@@ -161,53 +161,12 @@ function Offline() {
     </g>
   )
 }
-function Backend() {
-  const nodes = [
-    ['Flutter', 158, 46],
-    ['SQLite', 44, 180],
-    ['Firebase', 158, 204],
-    ['API', 273, 180],
-  ] as const
-  return (
-    <g>
-      <path
-        d="M210 87v134m0-84-111 59m111-59 113 59"
-        stroke="#548ba7"
-        strokeWidth="2"
-        fill="none"
-      />
-      {nodes.map(([label, x, y]) => (
-        <g key={label}>
-          <rect
-            x={x}
-            y={y}
-            width="104"
-            height="41"
-            rx="7"
-            className="sv-card"
-          />
-          <text x={x + 52} y={y + 26} textAnchor="middle">
-            {label}
-          </text>
-        </g>
-      ))}
-      <circle cx="210" cy="136" r="25" fill="#16232d" />
-      <path
-        d="m197 133 13-7 13 7-13 7z m0 7 13 7 13-7"
-        stroke="#9cd5f1"
-        fill="none"
-        strokeWidth="2"
-      />
-    </g>
-  )
-}
 // Pranchas vetoriais responsivas; a descrição acessível resume a relação ilustrada.
 export function ServiceVisual({ service }: { service: Service }) {
   const Drawing = {
     apps: Devices,
     sales: Sales,
     offline: Offline,
-    backend: Backend,
   }[service.id]
   return (
     <svg
